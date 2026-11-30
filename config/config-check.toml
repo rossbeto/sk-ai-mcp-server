@@ -1,0 +1,25 @@
+# Rules for `make config-check` (scripts/config_check.py; masterplan §5.3).
+[layout]
+format = "dotenv"
+deployed = ["ci", "stg", "prod"]
+
+[layout.files]
+local = "config/local.env"
+ci = "config/ci.env"
+stg = "config/stg.env"
+prod = "config/prod.env"
+
+[invariants.deployed]
+DEBUG = "false"
+LOG_FORMAT = "json"
+AUTH_ENABLED = "true"
+AUTH_ISSUER = "re:https://.+"
+AUTH_JWKS_URL = "re:https://.+"
+PUBLIC_URL = "re:https://.+"
+
+[invariants.prod]
+LOG_LEVEL = "re:(INFO|WARNING|ERROR)"
+
+[forbidden]
+deployed = ["localhost", "127.0.0.1"]
+
